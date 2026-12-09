@@ -2,6 +2,15 @@
 
 A small command-line assistant that uses an LLM to choose among five Jira tools. The model sees business operations and their input schemas; the Jira client owns all REST API paths, authentication, and payloads.
 
+## Portfolio overview
+
+**Application type:** Command-line Python agent with LLM-selected LangChain tools and Jira Cloud API integration.
+
+**[Architecture and terminal screenshot checklist](docs/PORTFOLIO_DEMO.md)** · **[Mocked test checks](https://github.com/Nhlaf/jira-langchain-tool-calling-agent/actions)**
+
+**Demo evidence:** Live CLI/Jira screenshots still need to be captured using a fictional test project. A browser frontend is not required to demonstrate this tool-calling agent.
+
+
 ## Architecture
 
 ```text
