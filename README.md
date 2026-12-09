@@ -2,6 +2,19 @@
 
 A small command-line assistant that uses an LLM to choose among five Jira tools. The model sees business operations and their input schemas; the Jira client owns all REST API paths, authentication, and payloads.
 
+
+## At a glance: the problem and the solution
+
+**Problem:** Repeatedly searching for issues or creating routine Jira work items through a browser can slow down software-delivery workflows.
+
+**What I built:** A Python command-line agent that uses Groq and LangChain tool calling to select between five Jira operations—read an issue, search with JQL, or create a Story, Bug or Task—while keeping authentication and Jira API requests inside a separate client layer.
+
+**Evidence of work:** The repository includes mocked tests for the agent and Jira client, with passing GitHub Actions checks. **Live Jira/Groq execution and terminal screenshots are not yet verified**, and creating issues would require credentials and permission in a test Jira project.
+
+**Why it matters:** Demonstrates agent tool selection, API abstraction and careful handling of actions that can change business records.
+
+[Explore the five tools](#tools) · [Testing instructions](#tests) · [Demo guide](docs/PORTFOLIO_DEMO.md)
+
 ## Portfolio overview
 
 **Application type:** Command-line Python agent with LLM-selected LangChain tools and Jira Cloud API integration.
