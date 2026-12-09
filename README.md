@@ -6,9 +6,9 @@ A small command-line assistant that uses an LLM to choose among five Jira tools.
 
 **Application type:** Command-line Python agent with LLM-selected LangChain tools and Jira Cloud API integration.
 
-**[Architecture and terminal screenshot checklist](docs/PORTFOLIO_DEMO.md)** · **[Mocked test checks](https://github.com/Nhlaf/jira-langchain-tool-calling-agent/actions)**
+**[Architecture and terminal demo guide](docs/PORTFOLIO_DEMO.md)** · **[Mocked test checks](https://github.com/Nhlaf/jira-langchain-tool-calling-agent/actions)**
 
-**Demo evidence:** Live CLI/Jira screenshots still need to be captured using a fictional test project. A browser frontend is not required to demonstrate this tool-calling agent.
+**Verified:** The GitHub Actions workflow runs mocked Python tests without requiring Jira or Groq credentials. Live Jira execution and terminal screenshots have not yet been verified. This is a CLI agent, so a browser frontend is not required.
 
 
 ## Architecture
@@ -47,13 +47,14 @@ Each create tool sets its Jira issue type internally. Descriptions are converted
 ## Project Structure
 
 ```text
-jira-langchain-agent/
-├── .env
+jira-langchain-tool-calling-agent/
 ├── .env.example
 ├── .gitignore
+├── .github/workflows/portfolio-checks.yml
 ├── requirements.txt
 ├── README.md
-├── JIRA_LANGCHAIN_TOOLS.md
+├── TOOLS_AND_QUESTIONS.md
+├── docs/PORTFOLIO_DEMO.md
 ├── prompts/jira_agent_prompt.md
 ├── tools/
 │   ├── __init__.py
@@ -68,18 +69,37 @@ jira-langchain-agent/
 └── main.py
 ```
 
+`.env` is a local, ignored credentials file; it is **not** tracked in Git.
+
 ## Requirements and Setup
 
 Python 3.11 or newer is required. The dependencies use LangChain's `ChatGroq.bind_tools` and `langchain_core.tools.tool` interfaces.
 
+**GitHub Codespaces (Linux):**
+
+```bash
+git clone https://github.com/Nhlaf/jira-langchain-tool-calling-agent.git
+cd jira-langchain-tool-calling-agent
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+If the project is already open in Codespaces, skip `git clone` and change into the existing repository directory.
+
+**Windows PowerShell:**
+
 ```powershell
-cd jira-langchain-agent
+git clone https://github.com/Nhlaf/jira-langchain-tool-calling-agent.git
+cd jira-langchain-tool-calling-agent
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-Fill in `.env` (or copy the placeholders from `.env.example`):
+Fill in your local `.env` file using the template copied above:
 
 ```env
 JIRA_BASE_URL=https://your-domain.atlassian.net
@@ -93,9 +113,9 @@ Create `GROQ_API_KEY` in the Groq console. `GROQ_MODEL` is optional and defaults
 
 ## Run
 
-From the project directory:
+From the project directory with the virtual environment activated:
 
-```powershell
+```bash
 python main.py
 ```
 
@@ -122,9 +142,9 @@ The assistant asks a follow-up when required information is missing rather than 
 
 ## Tests
 
-Tests mock HTTP and model responses; they do not require Jira credentials or an LLM API key.
+Tests mock HTTP and model responses; they do not require Jira credentials or an LLM API key. Run them before configuring external services:
 
-```powershell
+```bash
 python -m pytest
 ```
 
